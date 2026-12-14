@@ -1,0 +1,73 @@
+.sidebar {
+  position: fixed;
+  z-index: 1040;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 72px;
+  overflow: hidden;
+  padding: 16px 10px;
+  transition: width .22s ease;
+}
+.content { margin-left: 72px; transition: margin-left .22s ease; }
+.sidebar.sidebar-expanded { width: 224px; }
+.brand {
+  position: relative;
+  min-width: 204px;
+  height: 44px;
+  flex: 0 0 44px;
+  margin-bottom: 22px;
+  padding: 0 5px;
+}
+.brand-expanded-logo {
+  position: absolute;
+  left: -9px;
+  width: 186px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity .15s ease, transform .2s ease;
+}
+.brand-collapsed-logo {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  transition: opacity .15s ease;
+}
+.sidebar.sidebar-expanded .brand-expanded-logo { opacity: 1; transform: translateX(0); }
+.sidebar.sidebar-expanded .brand-collapsed-logo { opacity: 0; }
+.sidebar nav { gap: 3px; overflow: hidden; }
+.sidebar nav a {
+  min-width: 204px;
+  height: 46px;
+  justify-content: flex-start;
+  padding: 0 10px;
+}
+.sidebar nav a i {
+  flex: 0 0 32px;
+  font-size: 1.15rem;
+}
+.sidebar nav a span {
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.sidebar-foot { opacity: 0; white-space: nowrap; }
+.sidebar nav a.active::before { left: 0; top: 8px; bottom: 8px; width: 3px; }
+.sidebar.sidebar-expanded nav a span,
+.sidebar.sidebar-expanded .sidebar-foot { opacity: 1; }
+@media (max-width: 720px) {
+  .sidebar,
+  .sidebar.sidebar-expanded { top: auto; width: auto; padding: 8px; }
+  .content { margin-left: 0; }
+  .brand-expanded-logo,
+  .brand-collapsed-logo { display: none; }
+  .sidebar nav a { min-width: 0; height: auto; justify-content: center; padding: 7px 4px; }
+  .sidebar nav a i { flex: 0 0 auto; font-size: 1rem; }
+  .sidebar nav a span { opacity: 1; }
+}

@@ -1,0 +1,24 @@
+<ng-container *ngIf="auth.isAuthenticated(); else login">
+  <div class="shell">
+    <aside class="sidebar" [class.sidebar-expanded]="sidebarExpanded()" (mouseenter)="sidebarExpanded.set(true)" (mouseleave)="sidebarExpanded.set(false)">
+      <a class="brand" routerLink="/" aria-label="11Stadium">
+        <img class="brand-expanded-logo" src="/assets/11stadium-logo-sidebar.png" alt="11Stadium">
+        <img class="brand-collapsed-logo" src="/assets/11stadium-icon.png" alt="11Stadium">
+      </a>
+      <nav>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" title="Vue d’ensemble"><i class="bi bi-grid-1x2"></i><span>Vue d’ensemble</span></a>
+        <a routerLink="/billetterie" routerLinkActive="active" title="Billetterie"><i class="bi bi-ticket-perforated"></i><span>Billetterie</span></a>
+        <a routerLink="/scanner" routerLinkActive="active" title="Contrôler les billets"><i class="bi bi-qr-code-scan"></i><span>Contrôler les billets</span></a>
+      </nav>
+      <div class="sidebar-foot"><span>Propulsé par</span><strong>11Suite</strong></div>
+    </aside>
+    <div class="content">
+      <header class="topbar">
+        <div class="club-select"><span class="club-logo"><img *ngIf="brand.logo(); else fallbackLogo" [src]="brand.logo()" alt=""><ng-template #fallbackLogo><i class="bi bi-buildings"></i></ng-template></span><select [value]="clubs.activeClubId() || ''" (change)="switchClub($event)"><option *ngFor="let club of clubs.clubs()" [value]="club.team.$id">{{ club.team.name }}</option></select></div>
+        <div class="profile"><span>{{ auth.currentUser()?.name || auth.currentUser()?.email }}</span><button type="button" (click)="logout()" title="Se déconnecter"><i class="bi bi-box-arrow-right"></i></button></div>
+      </header>
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</ng-container>
+<ng-template #login><router-outlet></router-outlet></ng-template>
